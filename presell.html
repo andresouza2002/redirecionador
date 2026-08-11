@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+
+<!-- SEO -->
+<title>Presente Exclusivo · Gabi Foxy</title>
+<meta name="description" content="Você recebeu um presente exclusivo de Gabi Foxy. Resgate agora antes que expire.">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Presente Exclusivo · Gabi Foxy">
+<meta property="og:description" content="Você recebeu um presente exclusivo. Resgate agora.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --bg-0:      #000000;
+  --bg-1:      #0a0a0a;
+  --bg-2:      #111111;
+  --border:    #1f1f1f;
+  --border-2:  #2a2a2a;
+  --pink-1:    #ff4d8d;
+  --pink-2:    #ff2b7a;
+  --pink-3:    #ff7eae;
+  --red-1:     #ff3868;
+  --red-2:     #d91b50;
+  --gold:      #ffb000;
+  --gold-2:    #ff8a00;
+  --text:      #ffffff;
+  --text-2:    #e5e5e5;
+  --text-3:    #a0a0a0;
+  --text-4:    #707070;
+  --of-blue:   #00aff0;
+}
+
+html {
+  background: var(--bg-0);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%,   rgba(255, 77, 141, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 30%,  rgba(0, 175, 240, 0.08),   transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255, 43, 122, 0.10),  transparent 60%),
+    #000000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* PARTÍCULAS DE FUNDO */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0)   rotate(0deg)  scale(0.6); opacity: 0; }
+  10%  { opacity: var(--max-opacity, 0.5); }
+  50%  { transform: translateY(-50vh) rotate(180deg) scale(1); }
+  90%  { opacity: var(--max-opacity, 0.5); }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(0.7); opacity: 0; }
+}
+
+/* CONTAINER */
+.container {
+  width: 100%;
+  max-width: 390px;
+  height: 100vh;
+  min-height: 600px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.screen {
+  width: 100%;
+  text-align: center;
+  animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* PRESENTE (CAIXA ROSA) */
+.gift-wrap {
+  cursor: pointer;
+  display: inline-block;
+  transition: .25s ease;
+}
+
+.gift-wrap:hover {
+  transform: scale(1.05);
+}
+
+.gift-wrap:active {
+  transform: scale(.94);
+}
+
+.gift {
+  width: 145px;
+  height: 120px;
+  margin: 0 auto 22px;
+  position: relative;
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 88px;
+  background: linear-gradient(135deg, #ff2b7a, #d91b50);
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 35px rgba(255, 43, 122, .25),
+    0 0 40px rgba(255, 45, 117, 0.4);
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  left: 60px;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 150px;
+  height: 50px;
+  background: linear-gradient(135deg, #ff4d8d, #ff2b7a);
+  border-radius: 14px;
+  z-index: 3;
+  box-shadow: 0 4px 15px rgba(255, 43, 122, 0.3);
+}
+
+.ribbon {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  z-index: 5;
+  filter: drop-shadow(0 0 8px rgba(255, 45, 117, 0.6));
+}
+
+/* TÍTULOS */
+.brand {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--of-blue);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, var(--pink-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.3;
+}
+
+p {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.sub {
+  font-size: 0.75rem;
+  color: var(--text-4);
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* ETAPA 2 */
+#etapa2 {
+  display: none;
+}
+
+.opened {
+  animation: pop .45s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(.85); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.card {
+  background: rgba(20, 0, 15, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 77, 141, 0.3);
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 45, 117, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.unlocked-badge {
+  display: inline-block;
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #5fff8a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.unlocked-badge::before {
+  content: "✓ ";
+  margin-right: 4px;
+}
+
+.avatar-mini {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--of-blue), var(--pink-1));
+  padding: 2px;
+  margin: 0 auto 14px;
+}
+
+.avatar-mini-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, #ff4d8d, #00aff0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* BOTÃO */
+.btn {
+  position: relative;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff2b7a, #ff8a00);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow:
+    0 12px 35px rgba(255, 43, 122, .4),
+    0 0 30px rgba(255, 45, 117, 0.5);
+  transition: transform 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff2b7a, #ff8a00, #ff2b7a);
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0.7;
+  filter: blur(10px);
+  animation: glowRotate 3s linear infinite;
+}
+
+@keyframes glowRotate {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* TIMER */
+.timer {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #ffd3ec;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.timer-icon {
+  display: inline-block;
+  animation: tick 1s steps(2) infinite;
+}
+
+@keyframes tick {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+#timer {
+  display: inline-block;
+  background: rgba(255, 43, 122, 0.2);
+  border: 1px solid rgba(255, 43, 122, 0.4);
+  padding: 2px 8px;
+  border-radius: 6px;
+  min-width: 32px;
+  font-family: 'Courier New', monospace;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* LOADING */
+.loading {
+  margin-top: 18px;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  display: none;
+}
+
+.loading-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff2b7a, #ffb000);
+  transition: width 1.6s ease;
+  box-shadow: 0 0 10px rgba(255, 43, 122, 0.6);
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #ffd3ec;
+  min-height: 1.2em;
+}
+
+/* RESPONSIVIDADE */
+@media (max-height: 700px) {
+  .gift { transform: scale(0.85); margin-bottom: 14px; }
+  h1 { font-size: 1.15rem; }
+  p { font-size: 0.8rem; }
+}
+
+@media (min-width: 500px) {
+  .container { max-width: 420px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTÍCULAS DE FUNDO -->
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<div class="container">
+
+  <!-- ETAPA 1 — CAIXA DE PRESENTE -->
+  <div class="screen" id="etapa1">
+    <div class="brand">GABI FOXY</div>
+
+    <div class="gift-wrap" onclick="abrirPresente()">
+      <div class="gift">
+        <div class="ribbon">🎀</div>
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+      </div>
+
+      <h1>Você recebeu um presente</h1>
+      <p>Toque na caixa para abrir</p>
+      <p class="sub">⏰ Disponível por tempo limitado</p>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 — PRESENTE LIBERADO -->
+  <div class="screen opened" id="etapa2">
+    <div class="card">
+      <div class="avatar-mini">
+        <div class="avatar-mini-inner">G</div>
+      </div>
+
+      <span class="unlocked-badge">Presente desbloqueado</span>
+
+      <h1>Seu presente foi liberado 🎁</h1>
+
+      <p>
+        Uma oferta especial de <strong style="color:#ff4d8d;">Gabi Foxy</strong> acaba de ficar disponível para você.
+        Toque abaixo para acessar antes que expire.
+      </p>
+
+      <button class="btn" onclick="redirectFinal()">
+        RESGATAR AGORA →
+      </button>
+
+      <div class="timer">
+        <span class="timer-icon">⏱</span>
+        Oferta disponível por: <span id="timer">50</span>s
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================
+   CONFIGURAÇÃO
+   ============================================ */
+
+// 🔗 LINK DA LAND PAGE — COLOQUE O LINK AQUI QUANDO TIVER
+const LAND_PAGE_URL = "https://SUA-LAND-PAGE-AQUI.com";
+
+/* ============================================
+   PARTÍCULAS DE FUNDO
+   ============================================ */
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  const container = document.getElementById('particles');
+  if (!container) return;
+
+  const emojis = ['💗', '🔥', '✦', '💖', '✨'];
+  const count = 15;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+    const size = 10 + Math.random() * 10;
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.fontSize = size + 'px';
+    el.style.color = Math.random() > 0.5 ? '#ff4d8d' : '#ffb000';
+    el.style.animationDuration = (14 + Math.random() * 18) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    el.style.setProperty('--max-opacity', 0.25 + Math.random() * 0.3);
+
+    container.appendChild(el);
+  }
+})();
+
+/* ============================================
+   TIMER + REDIRECIONAMENTO
+   ============================================ */
+let time = 50;
+let interval;
+
+function abrirPresente() {
+  document.getElementById('etapa1').style.display = 'none';
+  document.getElementById('etapa2').style.display = 'block';
+
+  interval = setInterval(() => {
+    time--;
+    document.getElementById('timer').innerText = time;
+
+    if (time <= 0) {
+      clearInterval(interval);
+      document.getElementById('timer').innerText = '0';
+    }
+  }, 1000);
+}
+
+function redirectFinal() {
+  const loading = document.getElementById('loading');
+  const bar = document.getElementById('loadingBar');
+  const status = document.getElementById('status');
+
+  loading.style.display = 'block';
+
+  // Força reflow para a barra animar
+  void bar.offsetWidth;
+  bar.style.width = '100%';
+
+  status.innerText = 'Validando presente...';
+
+  setTimeout(() => {
+    status.innerText = 'Redirecionando para Gabi Foxy...';
+  }, 800);
+
+  setTimeout(() => {
+    window.location.href = LAND_PAGE_URL;
+  }, 1600);
+}
+</script>
+
+</body>
+</html>
